@@ -18,4 +18,41 @@ Figure is collection of such subplots and so Figure has a subplot list which sto
 ![Tasks](https://github.com/alishdipani/GRruby-extension/blob/master/Wiki%20Resources/GRRuby_tasks.png)
 
 These tasks are just stored in the lists and are not performed (i.e. called) until the user asks to view or save the figure i.e. when the user calls view or save (which are tasks themselves) the tasks are performed (i.e. called) and the figure is plotted. This is done by using the Module Plotspace.  
-When the figure calls the task view or save, these tasks call the Plotspace Object and the state of figure is copied to the Plotspace Object and this Object starts executing( or performing) i.e. calling tasks from task list of each subplot in subplot list and the figure is plotted and viewed or saved.
+When the figure calls the task view or save, these tasks call the Plotspace Object and the state of figure is copied to the Plotspace Object and this Object starts executing( or performing) i.e. calling tasks from task list of each subplot in subplot list and the figure is plotted and viewed or saved.  
+  
+# Example  
+
+Example Code : 
+
+```ruby
+require_relative '../../lib/grruby'
+x1 = [1, 2, 3, 4, 5]
+y1 = [10, 20, 30, 40, 50]
+x2 = [2, 4, 16]
+y2 = [10, 20, -40]
+values = [0, 24, -12, 48]
+bars_data = [[12, 4, 53, 24],
+              [4, 34, 8, 25],
+              [20, 9, 31, 2],
+              [56, 12, 84, 30]]
+open = [10, 15, 24, 18]
+high = [20, 25, 30, 18]
+low = [5, 13, 15, 3]
+close = [15, 24, 18, 4]
+a = Rubyplot::Figure.new
+a.subplot!(2, 2, 1)
+a.line! x1, y1, marker_size: 1
+a.scatter! x2, y2
+a.subplot!(2, 2, 2)
+a.bar! values, bar_color: :orange, bar_gap: 1
+a.subplot!(2, 1, 2)
+a.clear!
+a.scatter! x2, y2
+a.view
+a.clear_figure!
+a.line! x1, y1, line_color: :red, line_type: :dashed
+a.view
+```
+
+Code is stored in : GRRruby-extension/examples/Wiki_example.rb
+
