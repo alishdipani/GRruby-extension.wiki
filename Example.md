@@ -19,18 +19,30 @@ low = [5, 13, 15, 3]
 close = [15, 24, 18, 4]
 
 a = Rubyplot::Figure.new # Initializing new Figure Object a
-a.subplot!(2, 2, 1)
-a.line! x1, y1, marker_size: 1 # 
-a.scatter! x2, y2
-a.subplot!(2, 2, 2)
-a.bar! values, bar_color: :orange, bar_gap: 1
-a.subplot!(2, 1, 2)
-a.clear!
-a.scatter! x2, y2
-a.view
-a.clear_figure!
-a.line! x1, y1, line_color: :red, line_type: :dashed
-a.view
+
+a.subplot!(2, 2, 1) # Initializing a new subplot, the figure is divided into 2 rows and 2 columns and index 1 is chosen as the active subplot and this active subplot is pushed to the subplot list
+
+a.line! x1, y1, marker_size: 1 # Tasks for line plot is pushed into the task list of subplot(2,2,1)
+
+a.scatter! x2, y2  # Tasks for scatter plot is pushed into the task list of subplot(2,2,1)
+
+a.subplot!(2, 2, 2) # Initializing a new subplot, the figure is divided into 2 rows and 2 columns and index 2 is chosen as the active subplot and this active subplot is pushed to the subplot list
+
+a.bar! values, bar_color: :orange, bar_gap: 1 # Tasks for scatter plot is pushed into the task list of subplot(2,2,2)
+
+a.subplot!(2, 1, 2) # Initializing a new subplot, the figure is divided into 2 rows and 1 column and index 2 is chosen as the active subplot and this active subplot is pushed to the subplot list
+
+a.clear! # Clear Task is pushed onto the task list of subplot(2,1,2)
+
+a.scatter! x2, y2 # Tasks for scatter plot is pushed into the task list of subplot(2,1,2)
+
+a.view # view function of plotspace is called, the state of figure is copied to the plotsapce object and it starts calling tasks from the task list of every subplot from subplot list. After calling all tasks it views the figure
+
+a.clear_figure! # Figure is cleared
+
+a.line! x1, y1, line_color: :red, line_type: :dashed # Since, now the figure has no subplots defined, this plot is treated as a subplot with identity(1,1,1) which is default when no subplots are defined
+ 
+a.view # view function of plotspace is called, the state of figure is copied to the plotsapce object and it starts calling tasks from the task list of every subplot from subplot list. After calling all tasks it views the figure
 ```
 
 Code is stored in : GRRruby-extension/examples/Wiki_example.rb
