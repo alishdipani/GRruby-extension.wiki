@@ -1,6 +1,6 @@
 # Working
 
-![Flow Diagram](Wiki_Resources/GRRuby_FlowDiagram.png)
+![Flow Diagram](https://github.com/alishdipani/GRruby-extension/blob/master/Wiki_Resources/GRRuby_FlowDiagram.png)
   
 https://github.com/alishdipani/GRruby-extension/blob/master/Wiki%20Resources/GRRuby_FlowDiagram.png
 Figure is the class that a user instantiates this is where all the plotting take place. An instance contains the state of the figure. GR framework is used as the artist layer which does all the plotting on the figure. GR is also the backend.  
@@ -17,7 +17,7 @@ Whenever a new Subplot object is initialized, for example subplot(r,c,i), the fi
   
 Figure is collection of such subplots and so Figure has a subplot list which stores the subplot objects.
 
-![Tasks](https://github.com/alishdipani/GRruby-extension/blob/master/Wiki%20Resources/GRRuby_tasks.png)
+![Tasks](https://github.com/alishdipani/GRruby-extension/blob/master/Wiki_Resources/GRRuby_tasks.png)
 
 These tasks are just stored in the lists and are not performed (i.e. called) until the user asks to view or save the figure i.e. when the user calls view or save (which are tasks themselves) the tasks are performed (i.e. called) and the figure is plotted. This is done by using the Module Plotspace.  
 When the figure calls the task view or save, these tasks call the Plotspace Object and the state of figure is copied to the Plotspace Object and this Object starts executing( or performing) i.e. calling tasks from task list of each subplot in subplot list and the figure is plotted and viewed or saved.  
