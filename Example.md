@@ -75,7 +75,7 @@ a.scatter! x2, y2 # Tasks for scatter plot is pushed into the task list of subpl
 ```ruby
 a.view # view function of plotspace is called, the state of figure is copied to the plotsapce object and it starts calling tasks from the task list of every subplot from subplot list. After calling all tasks it views the figure
 ```
-Output 1
+![Output 1](https://github.com/alishdipani/GRruby-extension/blob/master/Wiki_Resources/Output_1.bmp)
 ```ruby
 a.clear_figure! # Figure is cleared
 ```
@@ -87,4 +87,4 @@ a.line! x1, y1, line_color: :red, line_type: :dashed # Since, now the figure has
 ```ruby
 a.view # view function of plotspace is called, the state of figure is copied to the plotsapce object and it starts calling tasks from the task list of every subplot from subplot list. After calling all tasks it views the figure
 ```
-Output 2
+![Output 2](https://github.com/alishdipani/GRruby-extension/blob/master/Wiki_Resources/Output_2.bmp)
