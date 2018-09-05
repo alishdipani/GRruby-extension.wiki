@@ -1,6 +1,6 @@
 # Working
 
-![Flow Diagram](Wiki%20Resources/GRRuby_FlowDiagram.png)
+![Flow Diagram](Wiki_Resources/GRRuby_FlowDiagram.png)
   
 https://github.com/alishdipani/GRruby-extension/blob/master/Wiki%20Resources/GRRuby_FlowDiagram.png
 Figure is the class that a user instantiates this is where all the plotting take place. An instance contains the state of the figure. GR framework is used as the artist layer which does all the plotting on the figure. GR is also the backend.  
